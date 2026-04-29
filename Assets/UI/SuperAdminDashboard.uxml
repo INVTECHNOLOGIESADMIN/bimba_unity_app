@@ -1,0 +1,422 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements"
+         xmlns:uie="UnityEditor.UIElements"
+         xsi="http://www.w3.org/2001/XMLSchema-instance"
+         engine="UnityEngine.UIElements"
+         editor="UnityEditor.UIElements"
+         noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd"
+         editor-extension-mode="False">
+
+    <ui:Style src="SuperAdminDashboard.uss" />
+
+    <!-- ROOT -->
+    <ui:VisualElement name="DashboardRoot"
+        style="flex-direction:column; align-items:stretch; justify-content:flex-start;
+               width:100%; height:100%; background-color:rgb(6,14,26); overflow:hidden;">
+
+        <!-- BACKGROUND -->
+        <ui:VisualElement picking-mode="Ignore"
+            style="position:absolute; left:0; top:0; right:0; bottom:0;
+                   background-color:rgb(6,14,26); overflow:hidden;">
+            <!-- glow tl -->
+            <ui:VisualElement picking-mode="Ignore"
+                style="position:absolute; width:560px; height:400px; left:-100px; top:-80px;
+                       border-radius:280px; background-color:rgba(8,60,120,0.40);" />
+            <!-- glow br -->
+            <ui:VisualElement picking-mode="Ignore"
+                style="position:absolute; width:340px; height:260px; right:-60px; bottom:-60px;
+                       border-radius:170px; background-color:rgba(60,8,90,0.35);" />
+            <!-- orbit outer -->
+            <ui:VisualElement picking-mode="Ignore"
+                style="position:absolute; width:860px; height:860px; left:300px; top:-60px;
+                       border-radius:430px; border-width:1px;
+                       border-color:rgba(23,184,209,0.15); background-color:rgba(0,0,0,0);" />
+            <!-- orbit inner -->
+            <ui:VisualElement picking-mode="Ignore"
+                style="position:absolute; width:580px; height:580px; left:490px; top:130px;
+                       border-radius:290px; border-width:1px;
+                       border-color:rgba(23,184,209,0.08); background-color:rgba(0,0,0,0);" />
+        </ui:VisualElement>
+
+        <!-- ═══════════════════════════════
+             HEADER
+        ════════════════════════════════ -->
+        <ui:VisualElement name="Header"
+            style="flex-direction:row; align-items:center; justify-content:space-between;
+                   padding-left:40px; padding-right:40px; padding-top:20px; padding-bottom:16px;">
+
+            <!-- Brand left -->
+            <ui:VisualElement style="flex-direction:column; align-items:flex-start;">
+                <ui:Label text="SUPER ADMIN"
+                    style="font-size:10px; color:rgba(140,165,195,0.80);
+                           letter-spacing:1.8px; margin-bottom:3px;" />
+                <ui:VisualElement style="flex-direction:row; align-items:center;">
+                    <!-- B logo box -->
+                    <ui:VisualElement
+                        style="width:32px; height:32px; border-radius:7px;
+                               background-color:rgba(23,184,209,0.12);
+                               border-width:1px; border-color:rgba(23,184,209,0.55);
+                               align-items:center; justify-content:center; margin-right:12px;">
+                        <ui:Label text="B"
+                            style="font-size:17px; color:rgb(23,184,209);
+                                   -unity-font-style:bold; -unity-text-align:middle-center;" />
+                    </ui:VisualElement>
+                    <ui:Label text="Dashboard"
+                        style="font-size:28px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Profile right -->
+            <ui:VisualElement style="flex-direction:row; align-items:center;">
+                <!-- circular avatar -->
+                <ui:VisualElement
+                    style="width:46px; height:46px; border-radius:23px;
+                           background-color:rgba(10,30,60,0.80);
+                           border-width:2px; border-color:rgba(23,184,209,0.60);
+                           align-items:center; justify-content:center; margin-right:12px;">
+                    <ui:Label text="&#x1F464;"
+                        style="font-size:20px; color:rgb(23,184,209);
+                               -unity-text-align:middle-center;" />
+                </ui:VisualElement>
+                <ui:VisualElement style="flex-direction:column; align-items:flex-start;">
+                    <ui:Label name="AdminNameLabel" text="Admin"
+                        style="font-size:17px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                    <ui:Label name="AdminRoleLabel" text="SUPER ADMIN"
+                        style="font-size:10px; color:rgba(140,165,195,0.80); letter-spacing:1.5px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- divider -->
+        <ui:VisualElement
+            style="height:1px; background-color:rgba(23,184,209,0.10);
+                   margin-left:40px; margin-right:40px;" />
+
+        <!-- ═══════════════════════════════
+             WELCOME
+        ════════════════════════════════ -->
+        <ui:VisualElement name="WelcomeSection"
+            style="flex-direction:column; align-items:flex-start;
+                   padding-left:40px; padding-right:40px;
+                   padding-top:24px; padding-bottom:20px;">
+
+            <!-- inline heading row -->
+            <ui:VisualElement style="flex-direction:row; align-items:flex-end;
+                                     flex-wrap:wrap; margin-bottom:8px;">
+                <ui:Label text="Welcome back, "
+                    style="font-size:36px; color:rgb(255,255,255);
+                           -unity-font-style:bold; margin:0; padding:0;" />
+                <ui:Label name="WelcomeAdminLabel" text="Admin"
+                    style="font-size:36px; color:rgb(23,184,209);
+                           -unity-font-style:bold; margin:0; padding:0;" />
+                <ui:Label text=" — Dashboard"
+                    style="font-size:36px; color:rgb(255,255,255);
+                           -unity-font-style:bold; margin:0; padding:0;" />
+            </ui:VisualElement>
+
+            <ui:Label name="WelcomeSubtext"
+                text="Manage projects, clients, and the asset library for the BIMBA_AR workspace."
+                style="font-size:13px; color:rgba(140,165,195,0.70);" />
+        </ui:VisualElement>
+
+        <!-- ═══════════════════════════════
+             CARD GRID
+        ════════════════════════════════ -->
+        <ui:VisualElement name="CardGrid"
+            style="flex-direction:row; flex-wrap:wrap; align-items:stretch;
+                   padding-left:40px; padding-right:40px;
+                   padding-top:4px; padding-bottom:40px;">
+
+            <!-- ══════════════════
+                 CARD 1 — Client Projects (purple)
+            ══════════════════ -->
+            <ui:VisualElement name="Card_Projects"
+                style="flex-direction:column; justify-content:space-between;
+                       background-color:rgb(28,11,46);
+                       border-radius:20px; border-width:1px;
+                       border-color:rgba(148,50,210,0.50);
+                       padding-top:22px; padding-bottom:22px;
+                       padding-left:22px; padding-right:22px;
+                       margin-right:16px; margin-bottom:16px;
+                       flex-grow:1; flex-shrink:1; flex-basis:380px;
+                       max-width:430px; min-height:230px; overflow:hidden;">
+
+                <!-- content -->
+                <ui:VisualElement style="flex-direction:column;">
+                    <!-- icon + counter -->
+                    <ui:VisualElement style="flex-direction:row; align-items:flex-start;
+                                             justify-content:space-between; margin-bottom:14px;">
+                        <ui:VisualElement
+                            style="width:52px; height:52px; border-radius:26px;
+                                   background-color:rgba(148,50,210,0.22);
+                                   align-items:center; justify-content:center;">
+                            <ui:Label text="⊞"
+                                style="font-size:22px; color:rgb(180,74,224);
+                                       -unity-text-align:middle-center;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-direction:column; align-items:flex-end;">
+                            <ui:Label name="ProjectsCount" text="13"
+                                style="font-size:42px; color:rgb(232,53,126);
+                                       -unity-font-style:bold; margin:0; padding:0;" />
+                            <ui:Label text="PROJECTS"
+                                style="font-size:10px; color:rgba(140,165,195,0.65);
+                                       letter-spacing:1.8px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Client Projects"
+                        style="font-size:20px; color:rgb(255,255,255);
+                               -unity-font-style:bold; margin-bottom:5px;" />
+                    <ui:Label text="Review and manage client work."
+                        style="font-size:13px; color:rgba(140,165,195,0.70);
+                               margin-bottom:10px; white-space:normal;" />
+                    <!-- pill -->
+                    <ui:VisualElement style="flex-direction:row; align-items:center;">
+                        <ui:VisualElement
+                            style="padding-left:10px; padding-right:10px;
+                                   padding-top:3px; padding-bottom:3px;
+                                   border-radius:20px; border-width:1px;
+                                   background-color:rgba(210,120,10,0.22);
+                                   border-color:rgba(210,120,10,0.60);">
+                            <ui:Label text="1 review pending"
+                                style="font-size:11px; color:rgb(240,160,24);
+                                       -unity-font-style:bold;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Open → -->
+                <ui:Button name="Btn_Projects"
+                    style="flex-direction:row; align-items:center; background-color:rgba(0,0,0,0);
+                           border-width:0; padding:0; margin-top:16px; align-self:flex-start;">
+                    <ui:Label text="Open"
+                        style="font-size:15px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                    <ui:Label text=" →"
+                        style="font-size:15px; color:rgb(255,255,255);" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- ══════════════════
+                 CARD 2 — 3D Library (dark olive/gold)
+            ══════════════════ -->
+            <ui:VisualElement name="Card_Assets"
+                style="flex-direction:column; justify-content:space-between;
+                       background-color:rgb(27,22,5);
+                       border-radius:20px; border-width:1px;
+                       border-color:rgba(190,150,15,0.45);
+                       padding-top:22px; padding-bottom:22px;
+                       padding-left:22px; padding-right:22px;
+                       margin-right:16px; margin-bottom:16px;
+                       flex-grow:1; flex-shrink:1; flex-basis:380px;
+                       max-width:430px; min-height:230px; overflow:hidden;">
+
+                <ui:VisualElement style="flex-direction:column;">
+                    <ui:VisualElement style="flex-direction:row; align-items:flex-start;
+                                             justify-content:space-between; margin-bottom:14px;">
+                        <ui:VisualElement
+                            style="width:52px; height:52px; border-radius:26px;
+                                   background-color:rgba(190,150,15,0.20);
+                                   align-items:center; justify-content:center;">
+                            <ui:Label text="⬡"
+                                style="font-size:22px; color:rgb(200,160,16);
+                                       -unity-text-align:middle-center;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-direction:column; align-items:flex-end;">
+                            <ui:Label name="AssetsCount" text="2"
+                                style="font-size:42px; color:rgb(240,160,24);
+                                       -unity-font-style:bold; margin:0; padding:0;" />
+                            <ui:Label text="ASSETS"
+                                style="font-size:10px; color:rgba(140,165,195,0.65);
+                                       letter-spacing:1.8px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="3D Library"
+                        style="font-size:20px; color:rgb(255,255,255);
+                               -unity-font-style:bold; margin-bottom:5px;" />
+                    <ui:Label text="Pre-built reusable assets."
+                        style="font-size:13px; color:rgba(140,165,195,0.70); white-space:normal;" />
+                </ui:VisualElement>
+
+                <ui:Button name="Btn_Assets"
+                    style="flex-direction:row; align-items:center; background-color:rgba(0,0,0,0);
+                           border-width:0; padding:0; margin-top:16px; align-self:flex-start;">
+                    <ui:Label text="Open"
+                        style="font-size:15px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                    <ui:Label text=" →"
+                        style="font-size:15px; color:rgb(255,255,255);" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- ══════════════════
+                 CARD 3 — Clients (dark green)
+            ══════════════════ -->
+            <ui:VisualElement name="Card_Clients"
+                style="flex-direction:column; justify-content:space-between;
+                       background-color:rgb(9,30,18);
+                       border-radius:20px; border-width:1px;
+                       border-color:rgba(20,190,110,0.45);
+                       padding-top:22px; padding-bottom:22px;
+                       padding-left:22px; padding-right:22px;
+                       margin-right:16px; margin-bottom:16px;
+                       flex-grow:1; flex-shrink:1; flex-basis:380px;
+                       max-width:430px; min-height:230px; overflow:hidden;">
+
+                <ui:VisualElement style="flex-direction:column;">
+                    <ui:VisualElement style="flex-direction:row; align-items:flex-start;
+                                             justify-content:space-between; margin-bottom:14px;">
+                        <ui:VisualElement
+                            style="width:52px; height:52px; border-radius:26px;
+                                   background-color:rgba(20,190,110,0.20);
+                                   align-items:center; justify-content:center;">
+                            <ui:Label text="⚇"
+                                style="font-size:22px; color:rgb(20,190,110);
+                                       -unity-text-align:middle-center;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-direction:column; align-items:flex-end;">
+                            <ui:Label name="ClientsCount" text="6"
+                                style="font-size:42px; color:rgb(20,190,110);
+                                       -unity-font-style:bold; margin:0; padding:0;" />
+                            <ui:Label text="CLIENTS"
+                                style="font-size:10px; color:rgba(140,165,195,0.65);
+                                       letter-spacing:1.8px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Clients"
+                        style="font-size:20px; color:rgb(255,255,255);
+                               -unity-font-style:bold; margin-bottom:5px;" />
+                    <ui:Label text="Manage client accounts and access."
+                        style="font-size:13px; color:rgba(140,165,195,0.70); white-space:normal;" />
+                </ui:VisualElement>
+
+                <ui:Button name="Btn_Clients"
+                    style="flex-direction:row; align-items:center; background-color:rgba(0,0,0,0);
+                           border-width:0; padding:0; margin-top:16px; align-self:flex-start;">
+                    <ui:Label text="Open"
+                        style="font-size:15px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                    <ui:Label text=" →"
+                        style="font-size:15px; color:rgb(255,255,255);" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- ══════════════════
+                 CARD 4 — Access Requests (dark teal)
+            ══════════════════ -->
+            <ui:VisualElement name="Card_AccessRequests"
+                style="flex-direction:column; justify-content:space-between;
+                       background-color:rgb(7,26,33);
+                       border-radius:20px; border-width:1px;
+                       border-color:rgba(20,175,200,0.45);
+                       padding-top:22px; padding-bottom:22px;
+                       padding-left:22px; padding-right:22px;
+                       margin-right:16px; margin-bottom:16px;
+                       flex-grow:1; flex-shrink:1; flex-basis:380px;
+                       max-width:430px; min-height:230px; overflow:hidden;">
+
+                <ui:VisualElement style="flex-direction:column;">
+                    <ui:VisualElement style="flex-direction:row; align-items:flex-start;
+                                             justify-content:space-between; margin-bottom:14px;">
+                        <ui:VisualElement
+                            style="width:52px; height:52px; border-radius:26px;
+                                   background-color:rgba(20,175,200,0.20);
+                                   align-items:center; justify-content:center;">
+                            <ui:Label text="⬒"
+                                style="font-size:22px; color:rgb(23,184,209);
+                                       -unity-text-align:middle-center;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement style="flex-direction:column; align-items:flex-end;">
+                            <ui:Label name="AccessCount" text="2"
+                                style="font-size:42px; color:rgb(23,184,209);
+                                       -unity-font-style:bold; margin:0; padding:0;" />
+                            <ui:Label text="RECEIVED"
+                                style="font-size:10px; color:rgba(140,165,195,0.65);
+                                       letter-spacing:1.8px;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Access Requests"
+                        style="font-size:20px; color:rgb(255,255,255);
+                               -unity-font-style:bold; margin-bottom:5px;" />
+                    <ui:Label text="People who asked to join BIMBA."
+                        style="font-size:13px; color:rgba(140,165,195,0.70);
+                               margin-bottom:10px; white-space:normal;" />
+                    <!-- pills row -->
+                    <ui:VisualElement style="flex-direction:row; align-items:center; flex-wrap:wrap;">
+                        <ui:VisualElement
+                            style="padding-left:10px; padding-right:10px;
+                                   padding-top:3px; padding-bottom:3px;
+                                   border-radius:20px; border-width:1px; margin-right:7px;
+                                   background-color:rgba(20,190,110,0.18);
+                                   border-color:rgba(20,190,110,0.55);">
+                            <ui:Label text="1 viewed"
+                                style="font-size:11px; color:rgb(20,190,110);
+                                       -unity-font-style:bold;" />
+                        </ui:VisualElement>
+                        <ui:VisualElement
+                            style="padding-left:10px; padding-right:10px;
+                                   padding-top:3px; padding-bottom:3px;
+                                   border-radius:20px; border-width:1px;
+                                   background-color:rgba(23,184,209,0.15);
+                                   border-color:rgba(23,184,209,0.55);">
+                            <ui:Label text="1 unviewed"
+                                style="font-size:11px; color:rgb(23,184,209);
+                                       -unity-font-style:bold;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:Button name="Btn_Access"
+                    style="flex-direction:row; align-items:center; background-color:rgba(0,0,0,0);
+                           border-width:0; padding:0; margin-top:16px; align-self:flex-start;">
+                    <ui:Label text="Open"
+                        style="font-size:15px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                    <ui:Label text=" →"
+                        style="font-size:15px; color:rgb(255,255,255);" />
+                </ui:Button>
+            </ui:VisualElement>
+
+            <!-- ══════════════════
+                 CARD 5 — Account (dark blue)
+            ══════════════════ -->
+            <ui:VisualElement name="Card_Account"
+                style="flex-direction:column; justify-content:space-between;
+                       background-color:rgb(7,18,32);
+                       border-radius:20px; border-width:1px;
+                       border-color:rgba(25,130,240,0.45);
+                       padding-top:22px; padding-bottom:22px;
+                       padding-left:22px; padding-right:22px;
+                       margin-right:16px; margin-bottom:16px;
+                       flex-grow:1; flex-shrink:1; flex-basis:380px;
+                       max-width:430px; min-height:230px; overflow:hidden;">
+
+                <ui:VisualElement style="flex-direction:column;">
+                    <ui:VisualElement style="flex-direction:row; align-items:flex-start;
+                                             justify-content:space-between; margin-bottom:14px;">
+                        <ui:VisualElement
+                            style="width:52px; height:52px; border-radius:26px;
+                                   background-color:rgba(25,130,240,0.20);
+                                   align-items:center; justify-content:center;">
+                            <ui:Label text="⚙"
+                                style="font-size:22px; color:rgb(30,140,245);
+                                       -unity-text-align:middle-center;" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label text="Account"
+                        style="font-size:20px; color:rgb(255,255,255);
+                               -unity-font-style:bold; margin-bottom:5px;" />
+                    <ui:Label text="Profile and preferences."
+                        style="font-size:13px; color:rgba(140,165,195,0.70); white-space:normal;" />
+                </ui:VisualElement>
+
+                <ui:Button name="Btn_Account"
+                    style="flex-direction:row; align-items:center; background-color:rgba(0,0,0,0);
+                           border-width:0; padding:0; margin-top:16px; align-self:flex-start;">
+                    <ui:Label text="Open"
+                        style="font-size:15px; color:rgb(255,255,255); -unity-font-style:bold;" />
+                    <ui:Label text=" →"
+                        style="font-size:15px; color:rgb(255,255,255);" />
+                </ui:Button>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+        <!-- /CardGrid -->
+
+    </ui:VisualElement>
+</ui:UXML>

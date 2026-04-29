@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "346953467080",
+    "project_id": "sarvayaan1111",
+    "storage_bucket": "sarvayaan1111.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346953467080:android:179a5df8c0db8675e991fd",
+        "android_client_info": {
+          "package_name": "com.sarvayaan.BIMba_XR"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBclLLyzDIB8HwPt7-ucRauGyb1dgBiBg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346953467080:android:2301aecfc9118472e991fd",
+        "android_client_info": {
+          "package_name": "com.unity.BIMA.ar_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBclLLyzDIB8HwPt7-ucRauGyb1dgBiBg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

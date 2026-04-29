@@ -1,0 +1,461 @@
+/* ============================================================
+   BIMBA_AR — Super Admin Dashboard
+   USS — Dark Glassmorphism  |  matches reference screenshot
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   ROOT
+══════════════════════════════════════════════════════════ */
+.dashboard-root {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    height: 100%;
+    background-color: #060e1a;
+    overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BACKGROUND  — deep navy + circular orbit rings
+══════════════════════════════════════════════════════════ */
+.bg-layer {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: #060e1a;
+    overflow: hidden;
+}
+
+/* Blue-teal radial glow — top-left area (matches reference) */
+.glow-tl {
+    position: absolute;
+    width: 560px;
+    height: 400px;
+    left: -100px;
+    top: -80px;
+    border-radius: 280px;
+    background-color: rgba(8, 60, 120, 0.40);
+}
+
+/* Purple radial glow — bottom-right corner */
+.glow-br {
+    position: absolute;
+    width: 340px;
+    height: 260px;
+    right: -60px;
+    bottom: -60px;
+    border-radius: 170px;
+    background-color: rgba(60, 8, 90, 0.35);
+}
+
+/* Large orbit ring — centred on right-half of screen */
+.orbit-ring-outer {
+    position: absolute;
+    width: 860px;
+    height: 860px;
+    left: 300px;
+    top: -60px;
+    border-radius: 430px;
+    border-width: 1px;
+    border-color: rgba(23, 184, 209, 0.15);
+    background-color: rgba(0,0,0,0);
+}
+
+/* Inner orbit ring */
+.orbit-ring-inner {
+    position: absolute;
+    width: 580px;
+    height: 580px;
+    left: 490px;
+    top: 130px;
+    border-radius: 290px;
+    border-width: 1px;
+    border-color: rgba(23, 184, 209, 0.08);
+    background-color: rgba(0,0,0,0);
+}
+
+/* ══════════════════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════════════════ */
+.header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 20px;
+    padding-bottom: 16px;
+}
+
+/* ── Brand (left) ── */
+.header-brand {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.header-super-admin-label {
+    font-size: 10px;
+    color: rgba(140, 165, 195, 0.80);
+    letter-spacing: 1.8px;
+    margin-bottom: 3px;
+    padding: 0;
+}
+
+.header-brand-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* "B" logo box */
+.header-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    background-color: rgba(23, 184, 209, 0.12);
+    border-width: 1px;
+    border-color: rgba(23, 184, 209, 0.55);
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+}
+
+.header-logo-letter {
+    font-size: 17px;
+    color: #17B8D1;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+.header-title {
+    font-size: 28px;
+    color: #ffffff;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+/* ── Profile (right) ── */
+.header-profile {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Circular avatar */
+.header-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 23px;
+    background-color: rgba(10, 30, 60, 0.80);
+    border-width: 2px;
+    border-color: rgba(23, 184, 209, 0.60);
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+}
+
+.header-avatar-icon {
+    font-size: 22px;
+    color: #17B8D1;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+.header-profile-text {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.header-admin-name {
+    font-size: 17px;
+    color: #ffffff;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+}
+
+.header-admin-role {
+    font-size: 10px;
+    color: rgba(140, 165, 195, 0.80);
+    letter-spacing: 1.5px;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Thin divider ── */
+.header-divider {
+    height: 1px;
+    background-color: rgba(23, 184, 209, 0.10);
+    margin-left: 40px;
+    margin-right: 40px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WELCOME SECTION
+══════════════════════════════════════════════════════════ */
+.welcome-section {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 24px;
+    padding-bottom: 20px;
+}
+
+/* Inline heading row */
+.welcome-heading-row {
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.welcome-heading {
+    font-size: 36px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    /* prevent extra whitespace between inline labels */
+    -unity-text-align: lower-left;
+}
+
+.welcome-heading-part   { color: #ffffff; }
+.welcome-heading-accent { color: #17B8D1; }
+
+.welcome-subtext {
+    font-size: 13px;
+    color: rgba(140, 165, 195, 0.70);
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CARD GRID
+══════════════════════════════════════════════════════════ */
+.card-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding-left: 40px;
+    padding-right: 40px;
+    padding-top: 4px;
+    padding-bottom: 40px;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CARD  — base
+   justify-content: space-between pushes Open→ to bottom
+   without needing a spacer element
+══════════════════════════════════════════════════════════ */
+.dashboard-card {
+    flex-direction: column;
+    justify-content: space-between;   /* top content + bottom button */
+    border-radius: 20px;
+    padding-top: 22px;
+    padding-bottom: 22px;
+    padding-left: 22px;
+    padding-right: 22px;
+    margin-right: 16px;
+    margin-bottom: 16px;
+    /* 3-col layout: flex-basis drives column count */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 380px;
+    max-width: 430px;
+    min-height: 230px;
+    border-width: 1px;
+    overflow: hidden;
+}
+
+/* ── Card colours — explicit background always wins ── */
+.card-projects { background-color: rgb(28, 11, 46);  border-color: rgba(148, 50, 210, 0.50); }
+.card-assets   { background-color: rgb(27, 22, 5);   border-color: rgba(190, 150, 15, 0.45); }
+.card-clients  { background-color: rgb(9, 30, 18);   border-color: rgba(20, 190, 110, 0.45); }
+.card-access   { background-color: rgb(7, 26, 33);   border-color: rgba(20, 175, 200, 0.45); }
+.card-account  { background-color: rgb(7, 18, 32);   border-color: rgba(25, 130, 240, 0.45); }
+
+/* ══════════════════════════════════════════════════════════
+   CARD — TOP CONTENT GROUP
+   Wraps icon+counter row, title, subtitle, pills
+══════════════════════════════════════════════════════════ */
+.card-content {
+    flex-direction: column;
+    flex-shrink: 1;
+}
+
+/* Icon + counter row */
+.card-top-row {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+/* Circular icon container */
+.card-icon-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 26px;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.card-icon-circle-projects { background-color: rgba(148, 50, 210, 0.22); }
+.card-icon-circle-assets   { background-color: rgba(190, 150, 15, 0.20); }
+.card-icon-circle-clients  { background-color: rgba(20, 190, 110, 0.20); }
+.card-icon-circle-access   { background-color: rgba(20, 175, 200, 0.20); }
+.card-icon-circle-account  { background-color: rgba(25, 130, 240, 0.20); }
+
+/* Icon glyph */
+.card-icon-glyph {
+    font-size: 22px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+}
+
+.icon-color-projects { color: #b44ae0; }
+.icon-color-assets   { color: #c8a010; }
+.icon-color-clients  { color: #14be6e; }
+.icon-color-access   { color: #17B8D1; }
+.icon-color-account  { color: #1e8cf5; }
+
+/* Counter block — top-right */
+.card-counter-block {
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.card-count-number {
+    font-size: 42px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    line-height: 44px;
+}
+
+.count-color-projects { color: #e8357e; }
+.count-color-assets   { color: #f0a018; }
+.count-color-clients  { color: #14be6e; }
+.count-color-access   { color: #17B8D1; }
+
+.card-count-label {
+    font-size: 10px;
+    color: rgba(140, 165, 195, 0.65);
+    letter-spacing: 1.8px;
+    margin: 0;
+    padding: 0;
+}
+
+/* Card title */
+.card-title {
+    font-size: 20px;
+    color: #ffffff;
+    -unity-font-style: bold;
+    margin-bottom: 5px;
+    padding: 0;
+}
+
+/* Card subtitle */
+.card-subtitle {
+    font-size: 13px;
+    color: rgba(140, 165, 195, 0.70);
+    margin-bottom: 10px;
+    padding: 0;
+    white-space: normal;
+}
+
+/* ══════════════════════════════════════════════════════════
+   PILL BADGES
+══════════════════════════════════════════════════════════ */
+.pill-row {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
+.pill {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-radius: 20px;
+    margin-right: 7px;
+    margin-bottom: 0;
+}
+
+.pill-label {
+    font-size: 11px;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+/* Pending — amber */
+.pill-pending {
+    background-color: rgba(210, 120, 10, 0.22);
+    border-width: 1px;
+    border-color: rgba(210, 120, 10, 0.60);
+}
+.pill-pending > .pill-label { color: #f0a018; }
+
+/* Viewed — green */
+.pill-viewed {
+    background-color: rgba(20, 190, 110, 0.18);
+    border-width: 1px;
+    border-color: rgba(20, 190, 110, 0.55);
+}
+.pill-viewed > .pill-label { color: #14be6e; }
+
+/* Unviewed — cyan */
+.pill-unviewed {
+    background-color: rgba(23, 184, 209, 0.15);
+    border-width: 1px;
+    border-color: rgba(23, 184, 209, 0.55);
+}
+.pill-unviewed > .pill-label { color: #17B8D1; }
+
+/* ══════════════════════════════════════════════════════════
+   OPEN BUTTON  — sits at the very bottom of the card
+   thanks to justify-content: space-between on .dashboard-card
+══════════════════════════════════════════════════════════ */
+.card-open-btn {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: rgba(0,0,0,0);
+    border-width: 0;
+    padding: 0;
+    margin: 0;
+    margin-top: 16px;
+    align-self: flex-start;
+    cursor: link;
+}
+
+/* Remove UIToolkit default button chrome */
+.card-open-btn:hover {
+    background-color: rgba(255,255,255,0.04);
+}
+
+.card-open-btn-label {
+    font-size: 15px;
+    color: #ffffff;
+    -unity-font-style: bold;
+    padding: 0;
+    margin: 0;
+}
+
+.card-open-arrow {
+    font-size: 15px;
+    color: #ffffff;
+    padding: 0;
+    margin: 0;
+    margin-left: 5px;
+}

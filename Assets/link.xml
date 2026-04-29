@@ -1,0 +1,38 @@
+<linker>
+    <!-- Firebase Core — preserve all to prevent IL2CPP stripping reflection-heavy internals -->
+    <assembly fullname="Firebase.App" preserve="all"/>
+    <assembly fullname="Firebase.Auth" preserve="all"/>
+    <assembly fullname="Firebase.Storage" preserve="all"/>
+    <assembly fullname="Firebase.Platform" preserve="all"/>
+    <assembly fullname="Firebase.TaskExtension" preserve="all"/>
+
+    <!-- GLTFast -->
+    <assembly fullname="glTFast" preserve="all"/>
+    <assembly fullname="glTFast.Export" preserve="all"/>
+
+    <!-- AR Foundation / ARCore -->
+    <assembly fullname="Unity.XR.ARFoundation" preserve="all"/>
+    <assembly fullname="Unity.XR.ARSubsystems" preserve="all"/>
+    <assembly fullname="Unity.XR.ARCore" preserve="all"/>
+
+    <!-- async/await infrastructure — lives in mscorlib under IL2CPP, not System -->
+    <assembly fullname="mscorlib">
+        <type fullname="System.Threading.Tasks.Task" preserve="all"/>
+        <type fullname="System.Threading.Tasks.Task`1" preserve="all"/>
+        <type fullname="System.Runtime.CompilerServices.AsyncTaskMethodBuilder" preserve="all"/>
+        <type fullname="System.Runtime.CompilerServices.AsyncTaskMethodBuilder`1" preserve="all"/>
+        <type fullname="System.Runtime.CompilerServices.IAsyncStateMachine" preserve="all"/>
+        <type fullname="System.Runtime.CompilerServices.AsyncVoidMethodBuilder" preserve="all"/>
+        <type fullname="System.Threading.CancellationToken" preserve="all"/>
+        <type fullname="System.Threading.CancellationTokenSource" preserve="all"/>
+    </assembly>
+
+    <!-- System — used by Firebase for JSON config parsing and IO -->
+    <assembly fullname="System">
+        <type fullname="System.IO.File" preserve="all"/>
+        <type fullname="System.IO.Path" preserve="all"/>
+    </assembly>
+
+    <!-- Newtonsoft JSON — used internally by Firebase -->
+    <assembly fullname="Newtonsoft.Json" preserve="all"/>
+</linker>
